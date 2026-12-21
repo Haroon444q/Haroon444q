@@ -1,0 +1,88 @@
+{
+  "username": "Haroon444q",
+  "name": "HAROUN",
+  "displayName": "Haroun Ekridih",
+  "role": "Information Systems student · AI & software builder",
+  "tagline": "I turn ideas into useful software, workflows and systems.",
+  "location": "Augsburg, Germany",
+  "avatarUrl": "https://avatars.githubusercontent.com/u/87094488?s=512&v=4",
+  "website": "https://harounekridih.me",
+  "links": [
+    {
+      "label": "GITHUB",
+      "value": "@Haroon444q",
+      "url": "https://github.com/Haroon444q",
+      "symbol": "GH"
+    },
+    {
+      "label": "PORTFOLIO",
+      "value": "harounekridih.me",
+      "url": "https://harounekridih.me",
+      "symbol": "↗"
+    },
+    {
+      "label": "LINKEDIN",
+      "value": "/in/haroun-ekridih",
+      "url": "https://www.linkedin.com/in/haroun-ekridih",
+      "symbol": "in"
+    }
+  ],
+  "stack": [
+    { "name": "TypeScript", "symbol": "TS", "note": "LANGUAGE" },
+    { "name": "JavaScript", "symbol": "JS", "note": "LANGUAGE" },
+    { "name": "React", "symbol": "R", "note": "UI" },
+    { "name": "Next.js", "symbol": "N", "note": "WEB" },
+    { "name": "Python", "symbol": "PY", "note": "LANGUAGE" },
+    { "name": "n8n", "symbol": "n8n", "note": "AUTOMATION" },
+    { "name": "Supabase", "symbol": "S", "note": "BACKEND" },
+    { "name": "Git", "symbol": "G", "note": "WORKFLOW" }
+  ],
+  "about": [
+    {
+      "message": "Building a campus-scale digital twin",
+      "detail": "THA CAMPUS SIMULATOR",
+      "when": "IN PROGRESS"
+    },
+    {
+      "message": "Prototyping PITWALL",
+      "detail": "PRODUCT EXPERIMENT",
+      "when": "IN PROGRESS"
+    },
+    {
+      "message": "Built a location-based discovery workflow",
+      "detail": "LEAD MACHINE · PUBLIC REPOSITORY",
+      "when": "SHIPPED AS PROTOTYPE"
+    },
+    {
+      "message": "Studying Information Systems and software engineering",
+      "detail": "FOUNDATION",
+      "when": "ONGOING"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Lead Machine",
+      "description": "An n8n workflow prototype for location-based business discovery using Google Geocoding and Places APIs.",
+      "url": "https://github.com/Haroon444q/lead-machine-n8n",
+      "status": "PUBLIC · PROTOTYPE",
+      "tags": ["n8n", "Google Places", "API workflows"],
+      "symbol": "LM"
+    }
+  ],
+  "focus": [
+    {
+      "name": "THA CAMPUS SIMULATOR",
+      "description": "A 3D campus digital twin built from mapped geography, Blender assets and interactive routes.",
+      "status": "IN PROGRESS",
+      "tags": ["OpenStreetMap", "Blender", "TypeScript"],
+      "symbol": "THA"
+    },
+    {
+      "name": "PITWALL",
+      "description": "An independent product prototype, developed through iterative systems and software engineering.",
+      "status": "IN PROGRESS",
+      "tags": ["Product engineering", "Prototype"],
+      "symbol": "PW"
+    }
+  ]
+}

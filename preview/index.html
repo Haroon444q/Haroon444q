@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haroon · Pixel Profile Preview</title>
+  <style>
+    :root{color-scheme:dark;--page:#070d17;--text:#e7f0fb;--muted:#89a0bb;--panel:#101d2e;--border:#233750;--button:#172940}
+    html[data-theme="light"]{color-scheme:light;--page:#edf3f9;--text:#102239;--muted:#60758b;--panel:#fff;--border:#dce7f1;--button:#e1ebf5}
+    *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}
+    main{width:min(1120px,calc(100% - 32px));margin:34px auto 80px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}
+    h1{font-size:18px;margin:0 0 4px;letter-spacing:-.02em}.sub{color:var(--muted);font-size:12px;margin:0}
+    button{border:1px solid var(--border);border-radius:999px;background:var(--button);color:var(--text);padding:10px 15px;font-weight:650;cursor:pointer}
+    .cards{display:grid;gap:14px}.card{width:100%;display:block;border-radius:20px;overflow:hidden}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.small{width:100%;min-width:0}
+    .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;justify-items:center}
+    img{display:block;width:100%;height:auto}.small img{width:100%}.links img{width:100%;max-width:260px}
+    .note{font-size:11px;color:var(--muted);margin:14px 0 0}
+    @media(max-width:720px){.pair{grid-template-columns:1fr}.links{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div><h1>HAROON / PIXEL PROFILE</h1><p class="sub">Midnight systems · animated contribution-square identity</p></div>
+      <button id="themeToggle" type="button">Switch to light mode</button>
+    </header>
+    <section class="cards">
+      <div class="card" data-card="header"></div>
+      <div class="card" data-card="about"></div>
+      <div class="card" data-card="stack"></div>
+      <div class="pair"><div class="small" data-card="stats"></div><div class="small" data-card="languages"></div></div>
+      <div class="card" data-card="streak"></div>
+      <div class="card" data-card="projects"></div>
+      <div class="card" data-card="focus"></div>
+      <div class="links">
+        <div data-link="1"></div><div data-link="2"></div><div data-link="3"></div>
+      </div>
+      <div class="card" data-card="footer"></div>
+    </section>
+    <p class="note">Preview only. Stats remain marked “Sync pending” until the GitHub Actions workflow fetches real public contribution data.</p>
+  </main>
+  <script>
+    const names=['header','about','stack','stats','languages','streak','projects','focus','footer'];
+    let theme='dark';
+    function render(){
+      document.documentElement.dataset.theme=theme;
+      for(const name of names){const host=document.querySelector(`[data-card="${name}"]`);host.innerHTML=`<img src="../profile/cards/${name}-${theme}.svg" alt="${name} card">`;}
+      for(let i=1;i<=3;i++){const host=document.querySelector(`[data-link="${i}"]`);host.innerHTML=`<img src="../profile/cards/link-${i}-${theme}.svg" alt="profile link ${i}">`;}
+      document.querySelector('#themeToggle').textContent=theme==='dark'?'Switch to light mode':'Switch to dark mode';
+    }
+    document.querySelector('#themeToggle').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';render()});
+    render();
+  </script>
+</body>
+</html>
