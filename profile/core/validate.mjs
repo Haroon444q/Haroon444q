@@ -34,6 +34,79 @@ function checkXmlWellFormed(svg) {
   return null;
 }
 
+const AMBIENT_KEYFRAMES = new Set([
+  "sweep",
+  "shimmer",
+  "blink",
+  "cursor",
+  "pulse",
+  "bppulse",
+  "rblink",
+  "softin"
+]);
+
+function checkContentAnimations(svg) {
+  const issues = [];
+  const styleMatches = [...svg.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)];
+  const css = styleMatches.map((m) => m[1]).join("\n");
+  if (!css) return issues;
+
+  // Parse @keyframes blocks (brace-balanced so nested percentage rules work cleanly)
+  const keyframeRe = /@keyframes\s+([A-Za-z_][\w-]*)\s*\{/g;
+  const keyframes = new Map();
+  let match;
+  while ((match = keyframeRe.exec(css)) !== null) {
+    const name = match[1];
+    let depth = 1;
+    let i = keyframeRe.lastIndex;
+    while (i < css.length && depth > 0) {
+      if (css[i] === "{") depth += 1;
+      else if (css[i] === "}") depth -= 1;
+      i += 1;
+    }
+    const body = css.slice(keyframeRe.lastIndex, i - 1);
+    keyframes.set(name, body);
+  }
+
+  for (const [name, body] of keyframes.entries()) {
+    if (AMBIENT_KEYFRAMES.has(name.toLowerCase())) continue;
+
+    // 1. Check final keyframe (100% or to) never hides or dims content
+    const stopRe = /([^{}]+)\{([^{}]*)\}/g;
+    let stopMatch;
+    while ((stopMatch = stopRe.exec(body)) !== null) {
+      const selector = stopMatch[1].trim().toLowerCase();
+      const decls = stopMatch[2];
+      const isFinal = /(?:^|,|\s)(?:100%|to)(?:$|\s|,)/i.test(selector);
+      if (isFinal) {
+        const opMatch = decls.match(/opacity\s*:\s*([0-9]*\.?[0-9]+)/i);
+        if (opMatch && Number(opMatch[1]) < 0.9) {
+          issues.push(`Content @keyframes '${name}' ends at opacity:${opMatch[1]} (< 0.9)`);
+        }
+        const scaleZero = /transform\s*:[^;]*scale[XY]?\(\s*0(?:\.0+)?\s*\)/i.test(decls);
+        if (scaleZero) {
+          issues.push(`Content @keyframes '${name}' ends collapsed (scale 0)`);
+        }
+        const offsetMatch = decls.match(/stroke-dashoffset\s*:\s*([0-9]*\.?[0-9]+)/i);
+        if (offsetMatch && Number(offsetMatch[1]) > 0) {
+          issues.push(`Content @keyframes '${name}' ends un-drawn (stroke-dashoffset:${offsetMatch[1]})`);
+        }
+      }
+    }
+
+    // 2. Check no non-ambient keyframe that changes opacity loops infinitely
+    const dimsOpacity = /opacity\s*:\s*(?:0(?:\.\d+)?|\.\d+)/i.test(body);
+    if (dimsOpacity) {
+      const animUseRe = new RegExp(`animation\\s*:[^;}]*\\b${name}\\b[^;}]*\\binfinite\\b`, "i");
+      if (animUseRe.test(css)) {
+        issues.push(`Content @keyframes '${name}' dims opacity inside an infinite loop`);
+      }
+    }
+  }
+
+  return issues;
+}
+
 export async function validateCards(cardsRoot = defaultCardsRoot) {
   const targets = [];
   for (const sub of ["light", "dark"]) {
@@ -85,6 +158,9 @@ export async function validateCards(cardsRoot = defaultCardsRoot) {
 
     const xmlErr = checkXmlWellFormed(content);
     if (xmlErr) fileErrors.push(`XML error: ${xmlErr}`);
+
+    const animErrs = checkContentAnimations(content);
+    for (const ae of animErrs) fileErrors.push(`Animation bug: ${ae}`);
 
     if (sizeKb > 120) {
       fileWarnings.push(`Large SVG (${sizeKb} KB > 120 KB target)`);

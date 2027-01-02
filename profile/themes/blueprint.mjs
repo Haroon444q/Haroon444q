@@ -27,12 +27,14 @@ function buildCardCss({ palette, animation = "loop", cycleSeconds = 12, fontCss 
   const delays = Array.from({ length: 8 }, (_, d) => `.d${d}{animation-delay:${(d * 0.08).toFixed(2)}s}`).join("");
   return (
     `${base}` +
-    `@keyframes drawLine{0%{stroke-dashoffset:2600}20%,88%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:2600}}` +
-    `@keyframes drawBar{0%{stroke-dashoffset:420}20%,88%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:420}}` +
-    `@keyframes bpFade{0%{opacity:0}16%,88%{opacity:1}95%,100%{opacity:0}}` +
-    `.a-draw{stroke-dasharray:2600;animation:drawLine ${dur}s ease both}` +
-    `.a-mbar{stroke-dasharray:420;animation:drawBar ${dur}s ease both}` +
-    `.a-in{animation:bpFade ${dur}s ease both}` +
+    `@keyframes drawLine{0%{stroke-dashoffset:2600}100%{stroke-dashoffset:0}}` +
+    `@keyframes drawBar{0%{stroke-dashoffset:420}100%{stroke-dashoffset:0}}` +
+    `@keyframes bpFade{0%{opacity:0}100%{opacity:1}}` +
+    `@keyframes bpPulse{0%,100%{opacity:1}50%{opacity:.5}}` +
+    `.a-draw{stroke-dasharray:2600;stroke-dashoffset:0;animation:drawLine 1.1s ease 1 both}` +
+    `.a-mbar{stroke-dasharray:420;stroke-dashoffset:0;animation:drawBar .85s ease 1 both}` +
+    `.a-in{opacity:1;animation:bpFade .65s ease 1 both}` +
+    `.a-pulse{animation:bpPulse 3.5s ease-in-out infinite}` +
     `${delays}${REDUCED_MOTION_CSS}`
   );
 }

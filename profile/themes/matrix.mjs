@@ -118,22 +118,22 @@ function buildCardCss({ palette, animation = "loop", cycleSeconds = 12, fontCss 
   const delays = Array.from({ length: 8 }, (_, d) => `.d${d}{animation-delay:${(d * 0.08).toFixed(2)}s}`).join("");
   return (
     `${base}` +
-    `@keyframes fadeHold{0%{opacity:0;transform:translateY(4px)}15%,88%{opacity:1;transform:translateY(0)}95%,100%{opacity:0;transform:translateY(2px)}}` +
-    `@keyframes pxHold{0%{opacity:.15}16%,88%{opacity:1}95%,100%{opacity:.15}}` +
-    `@keyframes flipHold{0%{opacity:0;transform:scaleY(.25)}16%,88%{opacity:1;transform:scaleY(1)}95%,100%{opacity:0;transform:scaleY(.25)}}` +
-    `@keyframes barHold{0%{opacity:.25;transform:scaleY(.1)}18%,88%{opacity:1;transform:scaleY(1)}95%,100%{opacity:.25;transform:scaleY(.1)}}` +
-    `@keyframes lineDraw{0%{stroke-dashoffset:260}18%,88%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:260}}` +
-    `@keyframes streakLit{0%{opacity:.25}18%,88%{opacity:1}95%,100%{opacity:.25}}` +
-    `@keyframes progStep{0%{opacity:.15}18%,88%{opacity:1}95%,100%{opacity:.15}}` +
-    `@keyframes sweep{0%{transform:translateX(-260px);opacity:0}18%{opacity:.55}42%{transform:translateX(960px);opacity:0}100%{transform:translateX(960px);opacity:0}}` +
-    `@keyframes pulse{0%,100%{opacity:1}50%{opacity:.38}}` +
-    `.a-in{animation:fadeHold ${dur}s ease both}` +
-    `.a-px{animation:pxHold ${dur}s ease both}` +
-    `.a-flip{transform-box:fill-box;transform-origin:center;animation:flipHold ${dur}s ease both}` +
-    `.a-bar{transform-box:fill-box;transform-origin:bottom center;animation:barHold ${dur}s ease both}` +
-    `.a-line{stroke-dasharray:260;animation:lineDraw ${dur}s ease both}` +
-    `.a-streak{animation:streakLit ${dur}s ease both}` +
-    `.a-prog{animation:progStep ${dur}s ease both}` +
+    `@keyframes fadeIn{0%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}` +
+    `@keyframes pxIn{0%{opacity:.18}100%{opacity:1}}` +
+    `@keyframes flipIn{0%{opacity:0;transform:scaleY(.25)}100%{opacity:1;transform:none}}` +
+    `@keyframes barGrow{0%{opacity:.25;transform:scaleY(.1)}100%{opacity:1;transform:none}}` +
+    `@keyframes lineDraw{0%{stroke-dashoffset:260}100%{stroke-dashoffset:0}}` +
+    `@keyframes streakLit{0%{opacity:.25}100%{opacity:1}}` +
+    `@keyframes progStep{0%{opacity:.2}100%{opacity:1}}` +
+    `@keyframes sweep{0%{transform:translateX(-260px);opacity:0}18%{opacity:.5}42%{transform:translateX(960px);opacity:0}100%{transform:translateX(960px);opacity:0}}` +
+    `@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}` +
+    `.a-in{opacity:1;animation:fadeIn .65s ease 1 both}` +
+    `.a-px{opacity:1;animation:pxIn .55s ease 1 both}` +
+    `.a-flip{opacity:1;transform-box:fill-box;transform-origin:center;animation:flipIn .6s ease 1 both}` +
+    `.a-bar{opacity:1;transform-box:fill-box;transform-origin:bottom center;animation:barGrow .75s ease 1 both}` +
+    `.a-line{stroke-dasharray:260;stroke-dashoffset:0;animation:lineDraw .95s ease 1 both}` +
+    `.a-streak{opacity:1;animation:streakLit .6s ease 1 both}` +
+    `.a-prog{opacity:1;animation:progStep .5s ease 1 both}` +
     `.a-sweep{animation:sweep ${dur}s ease-in-out infinite}` +
     `.a-pulse{animation:pulse 2.6s ease-in-out infinite}` +
     `${delays}${REDUCED_MOTION_CSS}`

@@ -27,14 +27,16 @@ function buildCardCss({ palette, animation = "loop", cycleSeconds = 12, fontCss 
   const delays = Array.from({ length: 8 }, (_, d) => `.d${d}{animation-delay:${(d * 0.07).toFixed(2)}s}`).join("");
   return (
     `${base}` +
-    `@keyframes edReveal{0%{opacity:0;transform:translateX(-6px)}14%,88%{opacity:1;transform:translateX(0)}95%,100%{opacity:0;transform:translateX(-3px)}}` +
-    `@keyframes edBar{0%{opacity:.2;transform:scaleX(0)}18%,88%{opacity:1;transform:scaleX(1)}95%,100%{opacity:.2;transform:scaleX(0)}}` +
-    `@keyframes edRule{0%{transform:scaleX(0)}16%,88%{transform:scaleX(1)}95%,100%{transform:scaleX(0)}}` +
-    `@keyframes edFade{0%{opacity:.25}16%,88%{opacity:1}95%,100%{opacity:.25}}` +
-    `.a-in{animation:edReveal ${dur}s cubic-bezier(.22,1,.36,1) both}` +
-    `.a-bar{transform-box:fill-box;transform-origin:left center;animation:edBar ${dur}s cubic-bezier(.22,1,.36,1) both}` +
-    `.a-rule{transform-box:fill-box;transform-origin:left center;animation:edRule ${dur}s ease both}` +
-    `.a-fade{animation:edFade ${dur}s ease both}` +
+    `@keyframes edReveal{0%{opacity:0;transform:translateX(-6px)}100%{opacity:1;transform:none}}` +
+    `@keyframes edBar{0%{opacity:.2;transform:scaleX(0)}100%{opacity:1;transform:none}}` +
+    `@keyframes edRule{0%{transform:scaleX(0)}100%{transform:none}}` +
+    `@keyframes edFade{0%{opacity:.25}100%{opacity:1}}` +
+    `@keyframes softIn{0%,100%{opacity:1}50%{opacity:.78}}` +
+    `.a-in{opacity:1;animation:edReveal .65s cubic-bezier(.22,1,.36,1) 1 both}` +
+    `.a-bar{opacity:1;transform-box:fill-box;transform-origin:left center;animation:edBar .8s cubic-bezier(.22,1,.36,1) 1 both}` +
+    `.a-rule{transform-box:fill-box;transform-origin:left center;animation:edRule .7s ease 1 both}` +
+    `.a-fade{opacity:1;animation:edFade .65s ease 1 both}` +
+    `.a-pulse{animation:softIn 4s ease-in-out infinite}` +
     `${delays}${REDUCED_MOTION_CSS}`
   );
 }

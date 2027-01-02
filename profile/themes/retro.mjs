@@ -27,12 +27,14 @@ function buildCardCss({ palette, animation = "loop", cycleSeconds = 12, fontCss 
   const delays = Array.from({ length: 8 }, (_, d) => `.d${d}{animation-delay:${(d * 0.08).toFixed(2)}s}`).join("");
   return (
     `${base}` +
-    `@keyframes rIn{0%{opacity:0;transform:translateY(4px)}16%,88%{opacity:1;transform:translateY(0)}95%,100%{opacity:0;transform:translateY(4px)}}` +
-    `@keyframes rBar{0%{transform:scaleX(0)}18%,88%{transform:scaleX(1)}95%,100%{transform:scaleX(0)}}` +
-    `@keyframes rStep{0%{opacity:.15}18%,88%{opacity:1}95%,100%{opacity:.15}}` +
-    `.a-in{animation:rIn ${dur}s steps(4,end) both}` +
-    `.a-bar{transform-box:fill-box;transform-origin:left center;animation:rBar ${dur}s steps(4,end) both}` +
-    `.a-step{animation:rStep ${dur}s steps(4,end) both}` +
+    `@keyframes rIn{0%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}` +
+    `@keyframes rBar{0%{transform:scaleX(0)}100%{transform:none}}` +
+    `@keyframes rStep{0%{opacity:.2}100%{opacity:1}}` +
+    `@keyframes rBlink{0%,50%{opacity:1}51%,100%{opacity:.45}}` +
+    `.a-in{opacity:1;animation:rIn .6s steps(4,end) 1 both}` +
+    `.a-bar{transform-box:fill-box;transform-origin:left center;animation:rBar .7s steps(4,end) 1 both}` +
+    `.a-step{opacity:1;animation:rStep .6s steps(4,end) 1 both}` +
+    `.a-pulse{animation:rBlink 2s steps(2,end) infinite}` +
     `${delays}${REDUCED_MOTION_CSS}`
   );
 }

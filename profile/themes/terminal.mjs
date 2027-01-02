@@ -26,11 +26,11 @@ function buildCardCss({ palette, animation = "loop", cycleSeconds = 12, fontCss 
   const delays = Array.from({ length: 8 }, (_, d) => `.d${d}{animation-delay:${(d * 0.08).toFixed(2)}s}`).join("");
   return (
     `${base}` +
-    `@keyframes stdout{0%{opacity:0}12%,88%{opacity:1}95%,100%{opacity:0}}` +
-    `@keyframes barStep{0%{opacity:.2;transform:scaleX(0)}18%,88%{opacity:1;transform:scaleX(1)}95%,100%{opacity:.2;transform:scaleX(0)}}` +
+    `@keyframes stdout{0%{opacity:0}100%{opacity:1}}` +
+    `@keyframes barStep{0%{opacity:.2;transform:scaleX(0)}100%{opacity:1;transform:none}}` +
     `@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}` +
-    `.a-line{animation:stdout ${dur}s steps(2,end) both}` +
-    `.a-bar{transform-box:fill-box;transform-origin:left center;animation:barStep ${dur}s steps(8,end) both}` +
+    `.a-line{opacity:1;animation:stdout .55s steps(2,end) 1 both}` +
+    `.a-bar{opacity:1;transform-box:fill-box;transform-origin:left center;animation:barStep .85s steps(8,end) 1 both}` +
     `.a-cur{animation:blink 1.05s steps(1,end) infinite}` +
     `${delays}${REDUCED_MOTION_CSS}`
   );

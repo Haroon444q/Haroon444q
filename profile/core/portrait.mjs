@@ -154,7 +154,7 @@ export function buildPortraitClassesCss(palette, animation = "loop", cycleSecond
   if (animation === "loop") {
     const easing = stepped ? "steps(4,end)" : "ease";
     const delays = Array.from({ length: 4 }, (_, d) => `.pd${d}{animation-delay:${(d * 0.1).toFixed(2)}s}`).join("");
-    return `${base}@keyframes pPop{0%{opacity:.15}16%,88%{opacity:1}95%,100%{opacity:.15}}.pc{animation:pPop ${cycleSeconds}s ${easing} both}${delays}`;
+    return `${base}@keyframes pPop{0%{opacity:.22}100%{opacity:1}}.pc{opacity:1;animation:pPop .9s ${easing} 1 both}${delays}`;
   }
   return base;
 }
