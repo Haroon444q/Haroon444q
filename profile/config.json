@@ -15,7 +15,7 @@
   },
   "portrait": {
     "enabled": true,
-    "source": "profile/photo.jpg",
+    "source": "profile/bigbossi.jpg",
     "gridSize": 40,
     "crop": {
       "focus": "center",
