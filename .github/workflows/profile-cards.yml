@@ -1,53 +1,52 @@
-name: Profile cards
+name: Update Profile Cards
 
 on:
+  schedule:
+    - cron: "17 4 * * *"
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
+    # GitHub Actions uses '!' negation inside paths (combining paths + paths-ignore is invalid syntax)
     paths:
-      - 'profile/config.json'
-      - 'profile/avatar.png'
-      - 'profile/fetch.mjs'
-      - 'profile/render.mjs'
-      - 'package.json'
-      - 'package-lock.json'
-  schedule:
-    - cron: '17 6 * * *'
+      - "profile/**"
+      - "!profile/cards/**"
 
 permissions:
   contents: write
 
 jobs:
-  build:
+  build-cards:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out profile repository
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Set up Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
-          cache: 'npm'
+          node-version: "22"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Fetch GitHub data and render cards
+      - name: Fetch GitHub profile data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run build
+        run: node profile/fetch.mjs
 
-      - name: Commit generated profile cards
+      - name: Render and validate SVG cards
+        run: node profile/render.mjs
+
+      - name: Commit updated cards and README only on diff
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md profile/cards/
-          if git diff --cached --quiet; then
-            echo "No profile changes to commit."
-          else
-            git commit -m "chore: refresh animated profile cards [skip ci]"
+          if [ -n "$(git status --porcelain -- profile/cards README.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add profile/cards README.md
+            git commit -m "chore: update generated profile cards"
             git push
+          else
+            echo "No changes to commit."
           fi

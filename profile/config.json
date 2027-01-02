@@ -1,88 +1,125 @@
 {
-  "username": "Haroon444q",
-  "name": "HAROUN",
-  "displayName": "Haroun Ekridih",
-  "role": "Information Systems student · AI & software builder",
-  "tagline": "I turn ideas into useful software, workflows and systems.",
-  "location": "Augsburg, Germany",
-  "avatarUrl": "https://avatars.githubusercontent.com/u/87094488?s=512&v=4",
-  "website": "https://harounekridih.me",
-  "links": [
-    {
-      "label": "GITHUB",
-      "value": "@Haroon444q",
-      "url": "https://github.com/Haroon444q",
-      "symbol": "GH"
+  "user": {
+    "username": "Haroon444q",
+    "headerName": "HAROUN",
+    "role": "CS student shipping practical AI skills & workflow automation",
+    "location": "Munich, Germany"
+  },
+  "theme": {
+    "style": "matrix",
+    "accent": "cyan",
+    "mode": "dark",
+    "animation": "loop",
+    "cycleSeconds": 12,
+    "portraitEffect": "auto"
+  },
+  "portrait": {
+    "enabled": true,
+    "source": "profile/photo.jpg",
+    "gridSize": 40,
+    "crop": {
+      "focus": "center",
+      "zoom": 1.85,
+      "offsetX": 0.0,
+      "offsetY": -0.04
     },
-    {
-      "label": "PORTFOLIO",
-      "value": "harounekridih.me",
-      "url": "https://harounekridih.me",
-      "symbol": "↗"
-    },
-    {
-      "label": "LINKEDIN",
-      "value": "/in/haroun-ekridih",
-      "url": "https://www.linkedin.com/in/haroun-ekridih",
-      "symbol": "in"
-    }
-  ],
-  "stack": [
-    { "name": "TypeScript", "symbol": "TS", "note": "LANGUAGE" },
-    { "name": "JavaScript", "symbol": "JS", "note": "LANGUAGE" },
-    { "name": "React", "symbol": "R", "note": "UI" },
-    { "name": "Next.js", "symbol": "N", "note": "WEB" },
-    { "name": "Python", "symbol": "PY", "note": "LANGUAGE" },
-    { "name": "n8n", "symbol": "n8n", "note": "AUTOMATION" },
-    { "name": "Supabase", "symbol": "S", "note": "BACKEND" },
-    { "name": "Git", "symbol": "G", "note": "WORKFLOW" }
+    "vignette": 0.42,
+    "contrast": 1.22,
+    "fallback": "monogram"
+  },
+  "cards": [
+    "header",
+    "about",
+    "stack",
+    "stats",
+    "languages",
+    "streak",
+    "projects",
+    "links",
+    "footer"
   ],
   "about": [
     {
-      "message": "Building a campus-scale digital twin",
-      "detail": "THA CAMPUS SIMULATOR",
-      "when": "IN PROGRESS"
+      "message": "Built github-profile-studio for light and dark SVG profile READMEs",
+      "date": "2027-01"
     },
     {
-      "message": "Prototyping PITWALL",
-      "detail": "PRODUCT EXPERIMENT",
-      "when": "IN PROGRESS"
+      "message": "Released cv-germanizer skill for German HR and ATS CV audits",
+      "date": "2027-01"
     },
     {
-      "message": "Built a location-based discovery workflow",
-      "detail": "LEAD MACHINE · PUBLIC REPOSITORY",
-      "when": "SHIPPED AS PROTOTYPE"
+      "message": "Shipped latex-cv-updater for bilingual EN and DE YAML-to-PDF CVs",
+      "date": "2026-12"
     },
     {
-      "message": "Studying Information Systems and software engineering",
-      "detail": "FOUNDATION",
-      "when": "ONGOING"
+      "message": "Prototyped lead-machine-n8n using Google Geocoding and Places APIs",
+      "date": "2026-12"
     }
+  ],
+  "stack": [
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "Node.js",
+    "n8n",
+    "Supabase",
+    "Figma",
+    "Git"
   ],
   "projects": [
     {
-      "name": "Lead Machine",
-      "description": "An n8n workflow prototype for location-based business discovery using Google Geocoding and Places APIs.",
-      "url": "https://github.com/Haroon444q/lead-machine-n8n",
-      "status": "PUBLIC · PROTOTYPE",
-      "tags": ["n8n", "Google Places", "API workflows"],
-      "symbol": "LM"
-    }
-  ],
-  "focus": [
-    {
-      "name": "THA CAMPUS SIMULATOR",
-      "description": "A 3D campus digital twin built from mapped geography, Blender assets and interactive routes.",
-      "status": "IN PROGRESS",
-      "tags": ["OpenStreetMap", "Blender", "TypeScript"],
-      "symbol": "THA"
+      "name": "cv-germanizer",
+      "url": "https://github.com/Haroon444q/cv-germanizer",
+      "description": "Audits student CVs against German HR, DIN 5008, and ATS parsing rules.",
+      "language": "Python",
+      "tags": ["agents", "pdf", "ats"]
     },
     {
-      "name": "PITWALL",
-      "description": "An independent product prototype, developed through iterative systems and software engineering.",
-      "status": "IN PROGRESS",
-      "tags": ["Product engineering", "Prototype"],
-      "symbol": "PW"
+      "name": "latex-cv-updater",
+      "url": "https://github.com/Haroon444q/latex-cv-updater",
+      "description": "Bilingual EN and DE LaTeX CV updater driven by a single YAML file.",
+      "language": "Python",
+      "tags": ["latex", "yaml", "cli"]
+    },
+    {
+      "name": "lead-machine-n8n",
+      "url": "https://github.com/Haroon444q/lead-machine-n8n",
+      "description": "n8n workflow prototype for local business discovery via Places APIs.",
+      "language": "Workflow",
+      "tags": ["n8n", "automation", "apis"]
+    },
+    {
+      "name": "Haroon444q.github.io",
+      "url": "https://github.com/Haroon444q/Haroon444q.github.io",
+      "description": "Personal website and project showcase published on GitHub Pages.",
+      "language": "Web",
+      "tags": ["portfolio", "web", "pages"]
     }
-  ]
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/Haroon444q"
+    },
+    {
+      "label": "Website",
+      "icon": "globe",
+      "url": "https://harounekridih.me"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/haroun-ekridih"
+    },
+    {
+      "label": "Email",
+      "icon": "mail",
+      "url": "mailto:haroungridih501@gmail.com"
+    }
+  ],
+  "footer": {
+    "command": "git push origin main",
+    "status": "Everything up-to-date"
+  }
 }
